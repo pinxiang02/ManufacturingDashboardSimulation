@@ -1,0 +1,131 @@
+:root {
+  --bg-dark: #0f111a;
+  --card-bg: #1c1f30;
+  --sidebar-bg: #151723;
+  --text-main: #ffffff;
+  --text-muted: #8b92b2;
+  --positive: #00e676;
+  --warning: #ffc107;
+  --negative: #ff5252;
+  --terminal-bg: #090a10;
+  --accent: #2979ff;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+/* Base Layout & Resets */
+* { box-sizing: border-box; }
+html, body, #root {
+  margin: 0; padding: 0;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.fullscreen-layout { display: flex; height: 100vh; width: 100vw; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column; text-align: left;
+}
+.sidebar-header { padding: 25px 20px; border-bottom: 1px solid var(--border-subtle); }
+.sidebar-header h2 { margin: 0; font-size: 1.3rem; letter-spacing: 0.5px; }
+.sidebar-section-title { padding: 20px 20px 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.2px; color: #5c6370; font-weight: 700; }
+.nav-menu { list-style: none; padding: 0; margin: 0; }
+.nav-menu li {
+  padding: 12px 20px; margin: 4px 10px; cursor: pointer; color: var(--text-muted);
+  border-radius: 6px; transition: all 0.2s ease; font-size: 0.95rem; font-weight: 500;
+}
+.nav-menu li:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.nav-menu li.active { background: rgba(41, 121, 255, 0.15); color: var(--accent); }
+.sidebar-footer { padding: 20px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); margin-top: auto; }
+
+/* --- MAIN CONTENT & CARDS --- */
+.main-content { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; padding: 25px; background: var(--bg-dark); }
+.dashboard-grid { display: grid; grid-template-columns: 280px 1fr 280px; gap: 25px; flex-shrink: 0; }
+.card { 
+  background-color: var(--card-bg); border-radius: 12px; padding: 25px; 
+  border: 1px solid var(--border-subtle); box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+}
+.card h3 { margin: 0 0 20px 0; font-size: 1.1rem; color: #fff; }
+
+/* --- RULE BUILDER: DRAG & DROP UI --- */
+.dnd-container {
+  display: flex; gap: 25px; flex: 1; min-height: 0; overflow: hidden;
+}
+
+/* Sidebar Sensors */
+.dnd-sidebar {
+  width: 250px; background: var(--card-bg); border-radius: 12px; padding: 20px;
+  border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;
+}
+.draggable-pill {
+  background: #25283d; color: #fff; padding: 12px 15px; border-radius: 8px;
+  cursor: grab; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.9rem;
+  border: 1px solid rgba(255,255,255,0.1); transition: transform 0.1s, border-color 0.2s;
+}
+.draggable-pill:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.3); }
+.draggable-pill:active { cursor: grabbing; }
+
+/* Rule Workspace */
+.dnd-workspace {
+  flex: 1; background: var(--card-bg); border-radius: 12px; padding: 25px;
+  border: 1px solid var(--border-subtle); overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
+}
+
+/* Individual Rule Blocks */
+.rule-row {
+  background: #1a1c29; border: 1px solid #2a2d40; border-radius: 10px; padding: 15px 20px;
+  display: flex; align-items: center; gap: 15px; flex-wrap: wrap;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+.rule-label { color: var(--accent); font-weight: 800; letter-spacing: 1px; font-size: 0.9rem; }
+
+/* Drop Zone */
+.drop-zone {
+  min-width: 180px; min-height: 40px; border-radius: 6px; display: flex; align-items: center; padding: 0 15px;
+  font-size: 0.9rem; font-weight: 500; transition: all 0.2s;
+}
+.drop-zone.empty { border: 2px dashed #4a4d60; color: #6b7280; background: rgba(0,0,0,0.2); }
+.drop-zone.filled { border: 2px solid var(--accent); background: rgba(41, 121, 255, 0.1); color: #fff; }
+
+/* Modern Inputs & Selects */
+.rule-input {
+  background: #0f111a; border: 1px solid #3a3d52; color: #fff; padding: 10px 15px;
+  border-radius: 6px; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+}
+.rule-input:focus { border-color: var(--accent); }
+.rule-input.number { width: 100px; text-align: center; }
+
+/* Status Colors */
+.status-select.running { color: var(--positive); border-color: var(--positive); }
+.status-select.warning { color: var(--warning); border-color: var(--warning); }
+.status-select.critical { color: var(--negative); border-color: var(--negative); }
+
+/* Buttons */
+.btn-save {
+  background: var(--accent); color: white; border: none; padding: 10px 20px;
+  border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+}
+.btn-save:hover { background: #1565c0; }
+
+.btn-add-rule {
+  background: transparent; color: var(--text-muted); border: 1px dashed var(--text-muted);
+  padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s;
+}
+.btn-add-rule:hover { border-color: #fff; color: #fff; }
+
+.btn-delete-rule {
+  background: transparent; color: #ff5252; border: none; font-size: 1.2rem; cursor: pointer;
+  opacity: 0.6; transition: opacity 0.2s; margin-left: auto; /* Pushes to far right */
+}
+.btn-delete-rule:hover { opacity: 1; }
+
+/* Selectors */
+.line-selector {
+  background: #1a1c29; color: white; border: 1px solid #3a3d52; padding: 10px 15px;
+  border-radius: 6px; font-weight: 600; cursor: pointer;
+}
