@@ -35,3 +35,21 @@ Navigate to the Docker folder and spin up the containers:
 ```bash
 cd Docker
 docker-compose up -d
+```
+
+### Step 2: Start the Backend
+Open a new terminal, navigate to the Backend folder, install dependencies, and launch the system:
+```bash
+cd Backend
+pip install -r requirements.txt
+```
+(The backend should now be running on http://localhost:8000)
+
+### Step 3: Start the Frontend
+Open a third terminal, navigate to the Frontend folder, install node modules, and run the Vite development server:
+```bash
+cd Frontend
+npm install
+nom run dev
+```
+(The frontend will be available at http://localhost:5173 or similar based on your Vite config)
